@@ -72,24 +72,22 @@ namespace Examen
         public void QuitaPenultimoCarro()
         {
             if (Primero == null || Primero.Sig == null)
-            {
                 return;
-            }
+
             if (Primero.Sig.Sig == null)
             {
                 Primero = Primero.Sig;
                 return;
             }
+
             NodoS actual = Primero;
-            while (actual.Sig != null && actual.Sig.Sig != null)
+
+            while (actual.Sig.Sig.Sig != null)
             {
                 actual = actual.Sig;
             }
 
-            if (actual.Sig != null)
-            {
-                actual.Sig = actual.Sig.Sig;
-            }
+            actual.Sig = actual.Sig.Sig;
         }
 
         public ListaEnlazadaS MezclaParImpar(ListaEnlazadaS segunda)
