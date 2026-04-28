@@ -14,6 +14,16 @@ Console.WriteLine(listacar.toString());
 
 ListaEnlazadaS lista2 = new ListaEnlazadaS();
 lista2.AgregaDosCarros("Mercedes", 30, 3500, "Volkswagen", 25, 1600);
-listacar.MezclaParImpar(lista2);
+
+
+ListaEnlazadaS mezcla = listacar.MezclaParImpar(lista2);
+
+
+Console.WriteLine("Lista original 1:");
+Console.WriteLine(listacar.toString());
+
+Console.WriteLine("Lista original 2:");
 Console.WriteLine(lista2.toString());
-Console.WriteLine(listacar.MezclaParImpar(lista2));
+
+Console.WriteLine("Lista mezcla:");
+Console.WriteLine(mezcla.toString());
