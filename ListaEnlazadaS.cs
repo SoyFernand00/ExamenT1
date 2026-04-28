@@ -89,43 +89,30 @@ namespace Examen
 
             actual.Sig = actual.Sig.Sig;
         }
-
         public ListaEnlazadaS MezclaParImpar(ListaEnlazadaS segunda)
         {
             ListaEnlazadaS resultado = new ListaEnlazadaS();
-            List<Carro> impares = new List<Carro>();
-            NodoS actual = this.Primero;
-            int idx = 1;
-            while (actual != null)
+
+            NodoS p = this.Primero;
+            NodoS q = segunda.Primero;
+
+            int pos1 = 1;
+            int pos2 = 1;
+
+            while (p != null || q != null)
             {
-                if (idx % 2 == 1)
+                while (p != null && pos1 % 2 == 0)
                 {
-                    impares.Add(new Carro(actual.Dato.marca, actual.Dato.puertas, actual.Dato.ccmotor));
+                    p = p.Sig;
+                    pos1++;
                 }
-                actual = actual.Sig;
-                idx++;
-            }
-            List<Carro> pares = new List<Carro>();
-            if (segunda != null)
-            {
-                actual = segunda.Primero;
-                idx = 1;
-                while (actual != null)
+
+                if (p != null)
                 {
-                    if (idx % 2 == 0)
-                    {
-                        pares.Add(new Carro(actual.Dato.marca, actual.Dato.puertas, actual.Dato.ccmotor));
-                    }
-                    actual = actual.Sig;
-                    idx++;
-                }
-            }
-            int i = 0, j = 0;
-            while (i < impares.Count || j < pares.Count)
-            {
-                if (i < impares.Count)
-                {
-                    NodoS nuevo = new NodoS(impares[i]);
+
+                    Carro copia = new Carro(p.Dato.marca, p.Dato.puertas, p.Dato.ccmotor);
+                    NodoS nuevo = new NodoS(copia);
+
                     if (resultado.Primero == null)
                     {
                         resultado.Primero = nuevo;
@@ -136,11 +123,21 @@ namespace Examen
                         resultado.Ultimo.Sig = nuevo;
                         resultado.Ultimo = nuevo;
                     }
-                    i++;
+
+                    p = p.Sig;
+                    pos1++;
                 }
-                if (j < pares.Count)
+                while (q != null && pos2 % 2 != 0)
                 {
-                    NodoS nuevo = new NodoS(pares[j]);
+                    q = q.Sig;
+                    pos2++;
+                }
+
+                if (q != null)
+                {
+                    Carro copia = new Carro(q.Dato.marca, q.Dato.puertas, q.Dato.ccmotor);
+                    NodoS nuevo = new NodoS(copia);
+
                     if (resultado.Primero == null)
                     {
                         resultado.Primero = nuevo;
@@ -151,7 +148,9 @@ namespace Examen
                         resultado.Ultimo.Sig = nuevo;
                         resultado.Ultimo = nuevo;
                     }
-                    j++;
+
+                    q = q.Sig;
+                    pos2++;
                 }
             }
 
