@@ -22,5 +22,8 @@ namespace Examen
         {
             return "Marca: " + marca + ", Puertas: " + puertas + ", CC Motor: " + ccmotor;
         }
+
+
+
     }
 }
